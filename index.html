@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NetFree - High Speed Secure Portal</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --accent: #f43f5e;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.98);
+            --text-dark: #1e293b;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top left, #1e293b, #0f172a);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding-bottom: 80px; /* Space for sticky ad */
+        }
+
+        /* HEADER SECTION */
+        .header-brand {
+            text-align: center;
+            padding: 20px 0;
+            color: white;
+        }
+        .header-brand h1 { font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+        .header-brand p { font-size: 13px; opacity: 0.7; }
+
+        /* MAIN CARD */
+        .main-card {
+            background: var(--card-bg);
+            border-radius: 32px;
+            padding: 30px;
+            box-shadow: 0 30px 60px -12px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* STEP INDICATOR */
+        .step-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .step-item {
+            width: 40px; height: 40px; border-radius: 14px;
+            background: #f1f5f9; display: flex; align-items: center;
+            justify-content: center; font-weight: 700; font-size: 14px;
+            color: #94a3b8; transition: 0.4s; z-index: 2;
+        }
+        .step-item.active { background: var(--primary); color: white; transform: scale(1.1); }
+        .step-item.done { background: #10b981; color: white; }
+
+        /* BUTTONS */
+        .btn-premium {
+            background: linear-gradient(135deg, var(--primary) 0%, #4f46e5 100%);
+            color: white; border: none; padding: 20px; border-radius: 20px;
+            width: 100%; font-size: 16px; font-weight: 700; cursor: pointer;
+            box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
+            transition: all 0.3s;
+        }
+        .btn-premium:hover { transform: translateY(-2px); box-shadow: 0 15px 30px -5px rgba(99, 102, 241, 0.5); }
+        .btn-premium:disabled { background: #cbd5e1; box-shadow: none; transform: none; }
+
+        /* AD BOX - ADSTERRA OPTIMIZED */
+        .adsterra-slot {
+            background: #f8fafc;
+            border-radius: 16px;
+            margin: 20px 0;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed #e2e8f0;
+            overflow: hidden;
+        }
+
+        /* ARTICLE STYLING */
+        .article-card {
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 25px;
+            line-height: 1.7;
+        }
+        .article-card h2 { font-size: 20px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .article-tag {
+            font-size: 10px; font-weight: 800; background: #eef2ff;
+            color: var(--primary); padding: 4px 10px; border-radius: 6px;
+            margin-bottom: 10px; display: inline-block;
+        }
+        .article-card p { font-size: 14px; color: #475569; margin-bottom: 20px; text-align: justify; }
+
+        /* STICKY ADSTERRA BANNER */
+        .sticky-ad {
+            position: fixed;
+            bottom: 0; left: 0; width: 100%;
+            background: #fff; border-top: 1px solid #ddd;
+            z-index: 1000; height: 60px; display: flex; justify-content: center;
+        }
+
+        .hidden { display: none !important; }
+        .timer-text { font-size: 18px; font-weight: 800; color: var(--accent); }
+
+        .pass-box {
+            background: #f0fdf4; border: 2px solid #bbf7d0;
+            padding: 25px; border-radius: 24px; margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-brand">
+        <h1>NetFree Portal</h1>
+        <p>Verified Secure Network 2026</p>
+    </div>
+
+    <div class="main-card">
+        <div class="step-bar">
+            <div id="s1" class="step-item active">1</div>
+            <div id="s2" class="step-item">2</div>
+            <div id="s3" class="step-item">✓</div>
+        </div>
+
+        <div id="view1">
+            <h2 style="margin-bottom:10px">Siap Terhubung?</h2>
+            <p style="font-size: 14px; color: #64748b; margin-bottom: 20px;">Anda perlu melakukan sinkronisasi keamanan sebelum menggunakan akses WiFi.</p>
+            
+            <div class="adsterra-slot">
+                <p style="color:#94a3b8; font-size: 11px;">[TEMPEL KODE IKLAN ADSTERRA DI SINI]</p>
+            </div>
+
+            <button class="btn-premium" onclick="startFlow()">SINKRONKAN SEKARANG →</button>
+        </div>
+
+        <div id="view2" class="hidden">
+            <p style="font-weight: 700;">Enkripsi Sedang Berjalan...</p>
+            <div class="adsterra-slot" style="min-height: 250px;">
+                <p style="color:#94a3b8; font-size: 11px;">[IKLAN TENGAH ADSTERRA]</p>
+            </div>
+            <p style="font-size: 14px;">Proses selesai dalam <span id="timer" class="timer-text">15</span> detik</p>
+            <button id="btnGet" class="btn-premium" style="margin-top:20px" onclick="finishFlow()" disabled>LIHAT KODE AKSES</button>
+        </div>
+
+        <div id="view3" class="hidden">
+            <h2 style="color: #10b981;">Akses Terbuka!</h2>
+            <div class="pass-box">
+                <p style="font-size: 11px; font-weight: 800; opacity: 0.6; margin-bottom: 5px;">KODE VOUCHER ANDA:</p>
+                <div id="wifiPass" style="font-size: 32px; font-weight: 800; color: #166534; letter-spacing: 2px;">---</div>
+                <button onclick="copyPass()" style="background:none; border:none; color:var(--primary); font-weight:800; cursor:pointer; font-size: 14px; margin-top: 10px; text-decoration: underline;">Salin Kode</button>
+            </div>
+            
+            <div class="adsterra-slot">
+                <p style="color:#94a3b8; font-size: 11px;">[IKLAN HASIL ADSTERRA]</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="article-card">
+        <span class="article-tag">EDUKASI PRIVASI</span>
+        <h2>🛡️ Dilema Keamanan di Jaringan Terbuka</h2>
+        <p>Bicara soal kenyamanan, WiFi gratis di tempat publik memang juaranya. Namun, dari sisi teknis, setiap kali Anda terhubung tanpa enkripsi yang jelas, Anda sebenarnya sedang berjalan di atas tali tipis. Peretas bisa menggunakan teknik <i>Packet Sniffing</i> untuk memanen data mentah yang mengalir dari smartphone Anda ke server tujuan.</p>
+        
+        <span class="article-tag">TIPS EXPERT</span>
+        <h2>🔑 Kekuatan Enkripsi End-to-End</h2>
+        <p>Keamanan bukan soal mencegah orang masuk ke jaringan, tapi soal memastikan bahwa jika mereka berhasil masuk, mereka tidak bisa membaca data Anda. Enkripsi mengubah pesan teks biasa Anda menjadi "sampah kode" yang hanya bisa dibuka oleh kunci yang sah. Itulah mengapa kami mewajibkan proses verifikasi ini, guna memastikan sesi browsing Anda berada di jalur yang lebih privat.</p>
+        
+        <p style="font-size: 11px; text-align: center; border-top: 1px solid #eee; padding-top: 20px; color: #94a3b8;">
+            &copy; 2026 NetFree Secure Infrastructure.
+        </p>
+    </div>
+</div>
+
+<div class="sticky-ad">
+    <p style="color:#94a3b8; font-size: 10px;">[ADSTERRA STICKY BANNER]</p>
+</div>
+
+<script>
+    // MASUKKAN LINK ADSTERRA DIRECT LINK KAMU DI SINI
+    const adsterraDirectLink = "https://www.highperformanceformat.com/YOUR_DIRECT_LINK_HERE";
+
+    function startFlow() {
+        // OPSIONAL: Buka Direct Link di Tab Baru Saat Klik Mulai (Cuan Tambahan)
+        window.open(adsterraDirectLink, '_blank');
+
+        document.getElementById('view1').classList.add('hidden');
+        document.getElementById('view2').classList.remove('hidden');
+        document.getElementById('s1').classList.add('done');
+        document.getElementById('s1').innerText = '✓';
+        document.getElementById('s2').classList.add('active');
+
+        let sec = 15;
+        const countdown = setInterval(() => {
+            sec--;
+            document.getElementById('timer').innerText = sec;
+            if (sec <= 0) {
+                clearInterval(countdown);
+                document.getElementById('btnGet').disabled = false;
+            }
+        }, 1000);
+    }
+
+    function finishFlow() {
+        document.getElementById('view2').classList.add('hidden');
+        document.getElementById('view3').classList.remove('hidden');
+        document.getElementById('s2').classList.add('done');
+        document.getElementById('s2').innerText = '✓';
+        document.getElementById('s3').classList.add('done');
+
+        const d = new Date();
+        const dailyCode = (d.getDate() * 2026) % 10000;
+        document.getElementById('wifiPass').innerText = "WIFI-" + dailyCode.toString().padStart(4, '0');
+    }
+
+    function copyPass() {
+        const pass = document.getElementById('wifiPass').innerText;
+        navigator.clipboard.writeText(pass);
+        alert("Password berhasil disalin! Hubungkan ke WiFi.");
+        // Buka Direct Link lagi setelah salin (High CTR)
+        window.location.href = adsterraDirectLink;
+    }
+</script>
+
+</body>
+</html>
